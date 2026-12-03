@@ -1,0 +1,91 @@
+{
+  "entity": {
+    "sensor": {
+      "gear": {
+        "default": "mdi:fan"
+      },
+      "mode": {
+        "default": "mdi:fan-auto"
+      },
+      "season": {
+        "default": "mdi:theme-light-dark"
+      },
+      "filter_days": {
+        "default": "mdi:air-filter"
+      },
+      "airing_preset": {
+        "default": "mdi:timer-outline"
+      },
+      "airing_remaining": {
+        "default": "mdi:timer-sand"
+      },
+      "active_alarms": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "profiles": {
+        "default": "mdi:tune-vertical"
+      },
+      "web_fields": {
+        "default": "mdi:web"
+      },
+      "register_inventory": {
+        "default": "mdi:format-list-numbered"
+      },
+      "emergency_stop": {
+        "default": "mdi:alert-octagon-outline"
+      },
+      "supply_output": {
+        "default": "mdi:fan"
+      },
+      "extract_output": {
+        "default": "mdi:fan"
+      }
+    },
+    "select": {
+      "gear": {
+        "default": "mdi:fan"
+      },
+      "season_selection": {
+        "default": "mdi:theme-light-dark"
+      },
+      "control_mode": {
+        "default": "mdi:fan-auto"
+      },
+      "ventilation_type": {
+        "default": "mdi:swap-horizontal"
+      },
+      "bypass_mode": {
+        "default": "mdi:valve"
+      }
+    },
+    "binary_sensor": {
+      "bypass": {
+        "default": "mdi:valve"
+      },
+      "defrost": {
+        "default": "mdi:snowflake-melt"
+      }
+    },
+    "button": {
+      "discover": {
+        "default": "mdi:magnify"
+      },
+      "sync_clock": {
+        "default": "mdi:clock-check-outline"
+      }
+    },
+    "switch": {
+      "airing": {
+        "default": "mdi:weather-windy"
+      },
+      "auto_sync_clock": {
+        "default": "mdi:clock-sync-outline"
+      }
+    },
+    "number": {
+      "airing_duration": {
+        "default": "mdi:timer-outline"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "Adres IP lub host",
+          "web_port": "Port WebManipulatora",
+          "port": "Port Modbus TCP",
+          "unit": "Unit ID",
+          "interval": "Odstęp odczytów WWW (s)"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Adres IP lub host",
+          "web_port": "Port WebManipulatora",
+          "port": "Port Modbus TCP",
+          "unit": "Unit ID",
+          "interval": "Odstęp odczytów WWW (s)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Brak poprawnej odpowiedzi z WebManipulatora."
+    },
+    "abort": {
+      "already_configured": "Ta centrala jest już skonfigurowana.",
+      "reconfigure_successful": "Zapisano ustawienia."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Harmonogram HA",
+        "description": "Godziny edytuj w [Pomocnikach](/config/helpers). W danych bloku możesz ustawić `gear: 3`, aby wybrać bieg 1–4. Plan działa w trybie ręcznym poza wietrzeniem. {legacy}",
+        "data": {
+          "enabled": "Włącz harmonogram HA",
+          "schedule": "Harmonogram tygodniowy",
+          "active_gear": "Bieg w przedziale",
+          "idle_gear": "Bieg poza przedziałem"
+        }
+      }
+    },
+    "error": {
+      "schedule_required": "Wskaż harmonogram."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gear": {
+        "name": "Aktualny bieg"
+      },
+      "mode": {
+        "name": "Aktywny tryb wentylacji"
+      },
+      "season": {
+        "name": "Aktualny sezon"
+      },
+      "filter_days": {
+        "name": "Dni do wymiany filtrów"
+      },
+      "airing_preset": {
+        "name": "Zaprogramowany czas wietrzenia"
+      },
+      "airing_remaining": {
+        "name": "Pozostały czas wietrzenia"
+      },
+      "active_alarms": {
+        "name": "Aktywne alarmy i uwagi"
+      },
+      "profiles": {
+        "name": "Dostępność nastaw procentowych"
+      },
+      "web_fields": {
+        "name": "Pola WebManipulatora"
+      },
+      "register_inventory": {
+        "name": "Mapa odczytów Modbus"
+      },
+      "emergency_stop": {
+        "name": "Stan zatrzymania awaryjnego"
+      },
+      "supply_output": {
+        "name": "Wydajność nawiewu"
+      },
+      "extract_output": {
+        "name": "Wydajność wywiewu"
+      },
+      "temperature_channel": {
+        "name": "Temperatura {channel}"
+      },
+      "supply_profile": {
+        "name": "Nawiew · bieg {gear} · tablica {table}"
+      },
+      "extract_profile": {
+        "name": "Wywiew · bieg {gear} · tablica {table}"
+      }
+    },
+    "select": {
+      "gear": {
+        "name": "Bieg wentylacji"
+      },
+      "season_selection": {
+        "name": "Wybór sezonu"
+      },
+      "control_mode": {
+        "name": "Sterowanie wentylacją"
+      },
+      "ventilation_type": {
+        "name": "Rodzaj wentylacji"
+      },
+      "bypass_mode": {
+        "name": "Tryb bypassu"
+      }
+    },
+    "binary_sensor": {
+      "bypass": {
+        "name": "Bypass otwarty"
+      },
+      "defrost": {
+        "name": "Rozmrażanie"
+      }
+    },
+    "button": {
+      "discover": {
+        "name": "Wykryj funkcje ponownie"
+      },
+      "sync_clock": {
+        "name": "Synchronizuj zegar teraz"
+      }
+    },
+    "switch": {
+      "airing": {
+        "name": "Wietrzenie"
+      },
+      "auto_sync_clock": {
+        "name": "Automatyczna synchronizacja zegara"
+      }
+    },
+    "number": {
+      "airing_duration": {
+        "name": "Czas wietrzenia"
+      },
+      "supply_profile": {
+        "name": "Nawiew · bieg {gear} · tablica {table}"
+      },
+      "extract_profile": {
+        "name": "Wywiew · bieg {gear} · tablica {table}"
+      }
+    }
+  }
+}

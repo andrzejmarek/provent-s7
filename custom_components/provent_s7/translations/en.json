@@ -1,0 +1,152 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host or IP address",
+          "web_port": "WebManipulator port",
+          "port": "Modbus TCP port",
+          "unit": "Unit ID",
+          "interval": "Web polling interval (s)"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host or IP address",
+          "web_port": "WebManipulator port",
+          "port": "Modbus TCP port",
+          "unit": "Unit ID",
+          "interval": "Web polling interval (s)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No valid WebManipulator response."
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA schedule",
+        "description": "Edit times in [Helpers](/config/helpers). Set `gear: 3` in block data to override the active gear (1–4). The schedule runs in manual mode outside airing. {legacy}",
+        "data": {
+          "enabled": "Enable HA schedule",
+          "schedule": "Weekly schedule",
+          "active_gear": "Gear inside a block",
+          "idle_gear": "Gear outside blocks"
+        }
+      }
+    },
+    "error": {
+      "schedule_required": "Select a schedule."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gear": {
+        "name": "Current speed"
+      },
+      "mode": {
+        "name": "Active ventilation mode"
+      },
+      "season": {
+        "name": "Current season"
+      },
+      "filter_days": {
+        "name": "Days until filter replacement"
+      },
+      "airing_preset": {
+        "name": "Preset airing duration"
+      },
+      "airing_remaining": {
+        "name": "Remaining airing time"
+      },
+      "active_alarms": {
+        "name": "Active alarms and warnings"
+      },
+      "profiles": {
+        "name": "Fan profile availability"
+      },
+      "web_fields": {
+        "name": "WebManipulator fields"
+      },
+      "register_inventory": {
+        "name": "Modbus register inventory"
+      },
+      "emergency_stop": {
+        "name": "Emergency stop status"
+      },
+      "supply_output": {
+        "name": "Supply fan output"
+      },
+      "extract_output": {
+        "name": "Extract fan output"
+      },
+      "temperature_channel": {
+        "name": "Temperature {channel}"
+      },
+      "supply_profile": {
+        "name": "Supply · speed {gear} · profile {table}"
+      },
+      "extract_profile": {
+        "name": "Extract · speed {gear} · profile {table}"
+      }
+    },
+    "select": {
+      "gear": {
+        "name": "Ventilation speed"
+      },
+      "season_selection": {
+        "name": "Season selection"
+      },
+      "control_mode": {
+        "name": "Ventilation control"
+      },
+      "ventilation_type": {
+        "name": "Ventilation type"
+      },
+      "bypass_mode": {
+        "name": "Bypass mode"
+      }
+    },
+    "binary_sensor": {
+      "bypass": {
+        "name": "Bypass open"
+      },
+      "defrost": {
+        "name": "Defrosting"
+      }
+    },
+    "button": {
+      "discover": {
+        "name": "Rediscover capabilities"
+      },
+      "sync_clock": {
+        "name": "Synchronize clock now"
+      }
+    },
+    "switch": {
+      "airing": {
+        "name": "Airing"
+      },
+      "auto_sync_clock": {
+        "name": "Automatic clock synchronization"
+      }
+    },
+    "number": {
+      "airing_duration": {
+        "name": "Airing duration"
+      },
+      "supply_profile": {
+        "name": "Supply · speed {gear} · profile {table}"
+      },
+      "extract_profile": {
+        "name": "Extract · speed {gear} · profile {table}"
+      }
+    }
+  }
+}
