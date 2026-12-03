@@ -21,3 +21,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: home-assistant/actions/hassfest@master
+      - name: Check Marketplace brand dimensions
+        run: |
+          python - <<'PYTHON'
+          import struct
+          from pathlib import Path
+
+          brand = Path("custom_components/provent_s7/brand")
+          for name in ("icon", "logo", "dark_logo"):
+              width, height = struct.unpack(">II", (brand / f"{name}.png").read_bytes()[16:24])
+              valid = (width, height) == (256, 256) if name == "icon" else 128 <= min(width, height) <= 256
+              if not valid:
+                  raise SystemExit(f"{name}.png has invalid dimensions {width}x{height}")
+          PYTHON
