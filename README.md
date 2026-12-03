@@ -14,15 +14,15 @@ Home Assistant musi mieć dostęp sieciowy do WebManipulatora. Podczas konfigura
 
 ### Instalacja przez Marketplace
 
-Od Home Assistant 2026.11 Marketplace jest częścią Home Assistant. Instalacja z linku wymaga publicznego repozytorium projektu na GitHubie. Adres repozytorium: [andrzejmarek/provent-s7](https://github.com/andrzejmarek/provent-s7).
+Od Home Assistant 2026.11 Marketplace jest częścią Home Assistant. Instalacja z linku wymaga publicznego repozytorium projektu na GitHubie. Repozytorium projektu znajdziesz pod adresem <https://github.com/andrzejmarek/provent-s7>.
 
 1. W Home Assistant otwórz **Ustawienia → Marketplace** i w prawym górnym rogu wybierz **Dodaj z linku**.
 2. Jeśli pojawi się prośba o połączenie z GitHubem, wykonaj kroki wyświetlone przez Marketplace i wróć do Home Assistant.
-3. Wklej adres strony repozytorium lub wpisz `andrzejmarek/provent-s7` i wybierz **Dodaj**. Jeśli Marketplace zapyta o typ zawartości, wybierz **Integracja**.
+3. Wklej <https://github.com/andrzejmarek/provent-s7> i wybierz **Dodaj**. Jeśli Marketplace zapyta o typ zawartości, wybierz **Integracja**.
 4. Otwórz **PRO-VENT S7** i wybierz **Zainstaluj**. Przy pierwszej instalacji przejdź do konfiguracji centrali. Jeśli Home Assistant poprosi o restart, wykonaj go.
 5. Przy przejściu z instalacji ręcznej zachowaj istniejący wpis centrali. Kolejne wersje instaluj w **Ustawienia → Aktualizacje**.
 
-Repozytorium dodane z linku może być instalowane bez zgłoszenia do katalogu. Aby projekt pojawił się w wyszukiwarce Marketplace u wszystkich użytkowników, opiekun projektu zgłasza pull request do `hacs/default`. Marketplace nadal odczytuje plik `hacs.json` z głównego katalogu repozytorium. [Instrukcja Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) · [Zgłoszenie do katalogu](https://contributors.home-assistant.io/marketplace/guides/catalog/)
+Repozytorium dodane z linku może być instalowane bez zgłoszenia do katalogu. Aby projekt pojawił się w wyszukiwarce Marketplace u wszystkich użytkowników, opiekun projektu zgłasza pull request do <https://github.com/hacs/default>. Marketplace nadal odczytuje plik `hacs.json` z głównego katalogu repozytorium. [Instrukcja Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) · [Zgłoszenie do katalogu](https://contributors.home-assistant.io/marketplace/guides/catalog/)
 
 ### Instalacja ręczna
 
