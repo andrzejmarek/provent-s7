@@ -36,6 +36,8 @@ Skopiuj katalog `custom_components/provent_s7/` do `config/custom_components/pro
 
 ## Jak integracja komunikuje się z centralą
 
+Wersja testowa 0.6.5b1 wymaga Home Assistant Core 2026.12 lub nowszego. Home Assistant zarządza połączeniem TCP i pokazuje centralę oraz jej Unit ID w **Ustawienia → Łączność → Modbus**. Adres i port pochodzą z istniejącego wpisu PRO-VENT S7.
+
 | Interfejs | Do czego służy | Typowa częstotliwość |
 |---|---|---|
 | API WWW WebManipulatora | Bieg, tryb, sezon, bypass, rozmrażanie, filtry, czas wietrzenia i temperatury | Jedno wspólne żądanie co 5 s |

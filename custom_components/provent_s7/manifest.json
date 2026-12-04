@@ -5,9 +5,15 @@
     "@andrzejmarek"
   ],
   "config_flow": true,
+  "connectivity": [
+    "modbus"
+  ],
+  "dependencies": [
+    "modbus"
+  ],
   "documentation": "https://github.com/andrzejmarek/provent-s7",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/andrzejmarek/provent-s7/issues",
-  "version": "0.6.4"
+  "version": "0.6.5b1"
 }

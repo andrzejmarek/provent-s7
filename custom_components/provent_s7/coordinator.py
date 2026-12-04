@@ -6,6 +6,8 @@ from datetime import timedelta
 from time import monotonic
 
 from aiohttp import ClientError
+from modbus_connection import ModbusTcpParams
+from homeassistant.components.modbus import async_get_unit
 from homeassistant.util import dt as dt_util
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -32,10 +34,9 @@ class Coordinator(DataUpdateCoordinator):
         self.entry = entry
         self.client = Client(
             cfg["host"],
-            cfg["port"],
-            cfg["unit"],
             cfg["web_port"],
             async_get_clientsession(hass),
+            async_get_unit(hass, entry, ModbusTcpParams(host=cfg["host"], port=cfg["port"]), cfg["unit"]),
         )
         self.lock = asyncio.Lock()
         self.modes = dict(cfg.get("profiles", {}))

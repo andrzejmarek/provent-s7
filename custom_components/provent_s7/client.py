@@ -3,9 +3,9 @@
 import asyncio
 import json
 import re
-import struct
 from itertools import groupby
 
+from modbus_connection import ModbusError as TransportError, ModbusExceptionError
 from yarl import URL
 
 CHANNELS = tuple(f"T{group}({letter})" for group in range(1, 4) for letter in "ABCD")
@@ -61,15 +61,12 @@ def decode_web(payload):
 
 
 class Client:
-    def __init__(self, host, port, unit, web_port, session):
-        self.host = host
-        self.port = port
+    def __init__(self, host, web_port, session, unit=None):
         self.unit = unit
         self.url = URL.build(
             scheme="http", host=host, port=web_port, path="/api/getdata.php"
         )
         self.session = session
-        self.transaction = 0
 
     async def web_state(self):
         async with asyncio.timeout(5):
@@ -80,42 +77,26 @@ class Client:
                 return decode_web(await response.json(content_type=None))
 
     async def request(self, function, address, argument=1):
-        self.transaction = (self.transaction + 1) & 65535
-        tid = self.transaction
-        data = struct.pack(">BHH", function, address, argument)
-        async with asyncio.timeout(3):
-            reader, writer = await asyncio.open_connection(self.host, self.port)
-            try:
-                writer.write(struct.pack(">HHHB", tid, 0, 6, self.unit) + data)
-                await writer.drain()
-                tx, protocol, length, unit = struct.unpack(
-                    ">HHHB", await reader.readexactly(7)
-                )
-                if (tx, protocol, unit) != (
-                    tid,
-                    0,
-                    self.unit,
-                ) or not 3 <= length <= 254:
-                    raise DeviceError("Niepoprawny nagłówek Modbus")
-                reply = await reader.readexactly(length - 1)
-            finally:
-                writer.close()
-                await writer.wait_closed()
-        if reply[0] == function | 128 and len(reply) == 2:
-            raise ModbusError(reply[1])
-        if function in (1, 2):
-            size = (argument + 7) // 8
-            if len(reply) == size + 2 and reply[:2] == bytes((function, size)):
-                return [(reply[2 + i // 8] >> (i % 8)) & 1 for i in range(argument)]
-        if function in (5, 6) and reply == data:
+        try:
+            if function == 1:
+                return await self.unit.read_coils(address, argument)
+            if function == 2:
+                return await self.unit.read_discrete_inputs(address, argument)
+            if function == 3:
+                return await self.unit.read_holding_registers(address, argument)
+            if function == 4:
+                return await self.unit.read_input_registers(address, argument)
+            if function == 5:
+                await self.unit.write_coil(address, bool(argument))
+            elif function == 6:
+                await self.unit.write_register(address, argument)
+            else:
+                raise ValueError(f"Unsupported Modbus function {function}")
             return [argument]
-        if (
-            function in (3, 4)
-            and reply[:2] == bytes((function, argument * 2))
-            and len(reply) == 2 + argument * 2
-        ):
-            return list(struct.unpack(f">{argument}H", reply[2:]))
-        raise DeviceError("Niepoprawna odpowiedź Modbus")
+        except ModbusExceptionError as exc:
+            raise ModbusError(exc.exception_code) from exc
+        except TransportError as exc:
+            raise DeviceError(str(exc)) from exc
 
     async def discover(self):
         modes = {}

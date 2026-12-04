@@ -30,8 +30,6 @@ class ProventFlow(config_entries.ConfigFlow, domain=DOMAIN):
             try:
                 client = Client(
                     cfg["host"],
-                    cfg["port"],
-                    cfg["unit"],
                     cfg["web_port"],
                     async_get_clientsession(self.hass),
                 )

@@ -52,47 +52,50 @@ class HomeAssistantSmokeTest(unittest.IsolatedAsyncioTestCase):
         async def modbus(reader, writer):
             nonlocal gear, airing
             try:
-                tid, _, _, unit, fc, addr, arg = struct.unpack(
-                    ">HHHBBHH", await reader.readexactly(12)
-                )
-                calls.append((fc, addr, arg))
-                if not modbus_online:
-                    return
-                if fc == 4 and addr == 160:
-                    data = bytes([4, 14]) + b"MS7n211221-124"
-                elif fc == 1 and addr == 0:
-                    data = bytes([1, 1, airing])
-                elif fc == 5 and addr == 0 and arg in (0, 0xff00):
-                    airing = int(bool(arg))
-                    writes.append((addr, arg))
-                    data = struct.pack(">BHH", fc, addr, arg)
-                elif fc == 6 and (addr == 4 or (3, addr) in supported):
-                    if addr in reject_write:
-                        data = bytes([134, 1])
-                    else:
-                        writes.append((addr, arg))
-                        if addr == 4:
-                            gear = arg
-                        else:
-                            supported[3, addr] = arg
-                        data = struct.pack(">BHH", fc, addr, arg)
-                elif fc == 3 and addr == 5 and delayed_mode_reads:
-                    data = struct.pack(">BBH", fc, 2, delayed_mode_reads.pop())
-                elif fc == 3 and addr == 4 and arg == 2:
-                    data = struct.pack(">BBHH", fc, 4, gear, supported[3, 5])
-                elif fc == 3 and addr == 4 and arg == 1:
-                    data = struct.pack(">BBH", fc, 2, delayed_gear_reads.pop() if delayed_gear_reads else gear)
-                elif all((fc, addr + i) in supported for i in range(arg)):
-                    data = struct.pack(
-                        ">BB" + "H" * arg,
-                        fc,
-                        arg * 2,
-                        *(supported[fc, addr + i] for i in range(arg)),
+                while True:
+                    tid, _, _, unit, fc, addr, arg = struct.unpack(
+                        ">HHHBBHH", await reader.readexactly(12)
                     )
-                else:
-                    data = bytes([fc | 128, 2])
-                writer.write(struct.pack(">HHHB", tid, 0, len(data) + 1, unit) + data)
-                await writer.drain()
+                    calls.append((fc, addr, arg))
+                    if not modbus_online:
+                        return
+                    if fc == 4 and addr == 160:
+                        data = bytes([4, 14]) + b"MS7n211221-124"
+                    elif fc == 1 and addr == 0:
+                        data = bytes([1, 1, airing])
+                    elif fc == 5 and addr == 0 and arg in (0, 0xff00):
+                        airing = int(bool(arg))
+                        writes.append((addr, arg))
+                        data = struct.pack(">BHH", fc, addr, arg)
+                    elif fc == 6 and (addr == 4 or (3, addr) in supported):
+                        if addr in reject_write:
+                            data = bytes([134, 1])
+                        else:
+                            writes.append((addr, arg))
+                            if addr == 4:
+                                gear = arg
+                            else:
+                                supported[3, addr] = arg
+                            data = struct.pack(">BHH", fc, addr, arg)
+                    elif fc == 3 and addr == 5 and delayed_mode_reads:
+                        data = struct.pack(">BBH", fc, 2, delayed_mode_reads.pop())
+                    elif fc == 3 and addr == 4 and arg == 2:
+                        data = struct.pack(">BBHH", fc, 4, gear, supported[3, 5])
+                    elif fc == 3 and addr == 4 and arg == 1:
+                        data = struct.pack(">BBH", fc, 2, delayed_gear_reads.pop() if delayed_gear_reads else gear)
+                    elif all((fc, addr + i) in supported for i in range(arg)):
+                        data = struct.pack(
+                            ">BB" + "H" * arg,
+                            fc,
+                            arg * 2,
+                            *(supported[fc, addr + i] for i in range(arg)),
+                        )
+                    else:
+                        data = bytes([fc | 128, 2])
+                    writer.write(struct.pack(">HHHB", tid, 0, len(data) + 1, unit) + data)
+                    await writer.drain()
+            except asyncio.IncompleteReadError:
+                pass
             finally:
                 writer.close()
                 await writer.wait_closed()
@@ -309,4 +312,9 @@ class HomeAssistantSmokeTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(writes[before + 3:], [(0, 11)])
             await hass.services.async_call("switch", "turn_off", {"entity_id": entity("switch", "auto_sync_clock")}, blocking=True)
             self.assertFalse(entry.data["auto_sync_clock"])
+        from homeassistant.components.modbus.connection import async_get_connection_info
+        connections = async_get_connection_info(hass)
+        self.assertEqual(len(connections), 1)
+        self.assertEqual(connections[0].units, {entry.entry_id: [entry.data["unit"]]})
         self.assertTrue(await hass.config_entries.async_unload(entry.entry_id))
+        self.assertFalse(async_get_connection_info(hass))
