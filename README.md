@@ -12,17 +12,16 @@ Home Assistant musi mieć dostęp sieciowy do WebManipulatora. Podczas konfigura
 
 ## Instalacja i konfiguracja
 
-### Instalacja przez Marketplace
+### Instalacja z katalogu HACS przez Marketplace (zalecana)
 
-Od Home Assistant 2026.11 Marketplace jest częścią Home Assistant. Instalacja z linku wymaga publicznego repozytorium projektu na GitHubie. Repozytorium projektu znajdziesz pod adresem <https://github.com/andrzejmarek/provent-s7>.
+**PRO-VENT S7** jest dostępny w katalogu HACS. Nie musisz dodawać repozytorium z linku.
 
-1. W Home Assistant otwórz **Ustawienia → Marketplace** i w prawym górnym rogu wybierz **Dodaj z linku**.
-2. Jeśli pojawi się prośba o połączenie z GitHubem, wykonaj kroki wyświetlone przez Marketplace i wróć do Home Assistant.
-3. Wklej <https://github.com/andrzejmarek/provent-s7> i wybierz **Dodaj**. Jeśli Marketplace zapyta o typ zawartości, wybierz **Integracja**.
-4. Otwórz **PRO-VENT S7** i wybierz **Zainstaluj**. Przy pierwszej instalacji przejdź do konfiguracji centrali. Jeśli Home Assistant poprosi o restart, wykonaj go.
-5. Przy przejściu z instalacji ręcznej zachowaj istniejący wpis centrali. Kolejne wersje instaluj w **Ustawienia → Aktualizacje**.
+1. W Home Assistant jako administrator otwórz **Ustawienia → Marketplace**.
+2. Wyszukaj **PRO-VENT S7** i otwórz stronę integracji.
+3. Wybierz **Zainstaluj**, sprawdź wersję i potwierdź instalację.
+4. Jeśli Home Assistant poprosi o ponowne uruchomienie, wykonaj je. Następnie przejdź do [pierwszej konfiguracji centrali](#pierwsza-konfiguracja-centrali).
 
-Repozytorium dodane z linku może być instalowane bez zgłoszenia do katalogu. Aby projekt pojawił się w wyszukiwarce Marketplace u wszystkich użytkowników, opiekun projektu zgłasza pull request do <https://github.com/hacs/default>. Marketplace nadal odczytuje plik `hacs.json` z głównego katalogu repozytorium. [Instrukcja Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) · [Zgłoszenie do katalogu](https://contributors.home-assistant.io/marketplace/guides/catalog/)
+Jeśli masz już skonfigurowaną centralę, zachowaj istniejący wpis i pomiń pierwszą konfigurację. Aktualizacje integracji zainstalowanej przez Marketplace znajdziesz w **Ustawienia → Aktualizacje**.
 
 ### Instalacja ręczna
 
@@ -30,7 +29,7 @@ Skopiuj katalog `custom_components/provent_s7/` do `config/custom_components/pro
 
 ### Pierwsza konfiguracja centrali
 
-1. Otwórz **Ustawienia → Urządzenia i usługi → Dodaj integrację** i wyszukaj **PRO-VENT S7**.
+1. Jeśli formularz konfiguracji nie otworzył się automatycznie, przejdź do **Ustawienia → Urządzenia i usługi → Dodaj integrację** i wyszukaj **PRO-VENT S7**.
 2. Podaj adres IP lub nazwę hosta WebManipulatora. Domyślne wartości to port WWW **80**, port Modbus TCP **502**, Unit ID **1** i odświeżanie WWW co **5 s**. Możesz je później zmienić w opcji **Zmień konfigurację**.
 3. Otwórz kartę **Rekuperator PRO-VENT**. Jeśli centrala udostępnia numer seryjny, integracja dopisze go do nazwy urządzenia.
 
